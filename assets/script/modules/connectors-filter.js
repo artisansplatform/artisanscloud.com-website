@@ -5,6 +5,8 @@ export function initConnectorsFilter() {
 
   const search = document.getElementById("connectorsSearch");
   const empty = document.getElementById("connectorsEmpty");
+  const form = document.getElementById("connectorsFilter");
+  if (!search || !empty || !form) return;
   const cards = [...grid.children];
 
   const apply = () => {
@@ -20,7 +22,5 @@ export function initConnectorsFilter() {
 
   search.addEventListener("input", apply);
   // Enter in the search box must not submit the form.
-  document
-    .getElementById("connectorsFilter")
-    .addEventListener("submit", (e) => e.preventDefault());
+  form.addEventListener("submit", (e) => e.preventDefault());
 }
