@@ -2756,19 +2756,9 @@
           <h2 class="mb-8 text-center text-heading t-h2">
             Works with the tools your teams already use
           </h2>
-          <form id="connectorsFilter">
-            <input
-              id="connectorsSearch"
-              type="search"
-              placeholder="Search for a connector"
-              aria-label="Search for a connector"
-              class="h-12 w-full rounded-3xl border border-black/10 bg-white px-6 t-body-sm"
-            />
-          </form>
-
           <ul
             id="connectorsGrid"
-            class="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"
+            class="connectors-collapsed mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"
           >
             <li
               class="connector-card flex flex-col justify-between gap-4 min-h-[120px] rounded-xl bg-white py-5 pr-3 pl-6 pb-3"
@@ -3576,12 +3566,15 @@
               >
             </li>
           </ul>
-          <p
-            id="connectorsEmpty"
-            class="hidden mt-10 text-center t-body text-heading"
+          <button
+            type="button"
+            id="connectorsMore"
+            aria-controls="connectorsGrid"
+            aria-expanded="false"
+            class="cursor-pointer mt-10 mx-auto w-fit h-fit rounded-[40px] justify-center text-center font-semibold text-sm md:text-base leading-none text-heading relative overflow-hidden transition-all duration-300 ease-in-out active:scale-95 bg-white border border-heading flex items-center gap-2 py-4 px-8 hover:bg-heading hover:text-white"
           >
-            No connectors found.
-          </p>
+            More
+          </button>
         </div>
       </div>
     </section>

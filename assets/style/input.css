@@ -13301,3 +13301,21 @@ body {
     color: #d9d4e6;
   }
 }
+
+/* Vault connectors: show 3 rows until #connectorsMore expands the grid.
+   Row length follows the grid's 1 / 2 / 3 columns at sm and lg. */
+@media (width < 640px) {
+  .connectors-collapsed > li:nth-child(n + 4) {
+    display: none;
+  }
+}
+@media (640px <= width < 1024px) {
+  .connectors-collapsed > li:nth-child(n + 7) {
+    display: none;
+  }
+}
+@media (width >= 1024px) {
+  .connectors-collapsed > li:nth-child(n + 10) {
+    display: none;
+  }
+}

@@ -16,3 +16,17 @@ test.describe("Connectors filter", () => {
     await expect(page.locator("#connectorsEmpty")).toBeVisible();
   });
 });
+
+test.describe("Vault connectors", () => {
+  test("shows 3 rows until More is clicked", async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 900 });
+    await page.goto("/knowledge-management/vault", {
+      waitUntil: "domcontentloaded",
+    });
+    const cards = page.locator("#connectorsGrid > li:visible");
+    await expect(cards).toHaveCount(9);
+    await page.click("#connectorsMore");
+    await expect(cards).toHaveCount(35);
+    await expect(page.locator("#connectorsMore")).toBeHidden();
+  });
+});
