@@ -56,21 +56,21 @@ function scan(files, pattern, onHit) {
   const offenders = [];
   for (const file of files) {
     const abs = path.join(rootDir, file);
-    let stat;
+    let text;
     try {
-      stat = fs.statSync(abs);
+      if (!fs.statSync(abs).isFile()) continue;
+      text = fs.readFileSync(abs, "utf-8");
     } catch {
-      continue; // deleted between listing and read
+      // Deleted between listing and read: another suite's temp file (the
+      // stop-gate probe in conventions.test.js) runs in parallel.
+      continue;
     }
-    if (!stat.isFile()) continue;
 
-    fs.readFileSync(abs, "utf-8")
-      .split("\n")
-      .forEach((line, i) => {
-        pattern.lastIndex = 0;
-        const hit = pattern.exec(line);
-        if (hit) offenders.push(onHit(file, i + 1, hit[0]));
-      });
+    text.split("\n").forEach((line, i) => {
+      pattern.lastIndex = 0;
+      const hit = pattern.exec(line);
+      if (hit) offenders.push(onHit(file, i + 1, hit[0]));
+    });
   }
   return offenders;
 }
