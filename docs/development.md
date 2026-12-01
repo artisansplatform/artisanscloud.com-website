@@ -178,7 +178,7 @@ npm run generate:og
 
 - **Edit once, applies everywhere**:
   - Header: Edit `partials/header.html` only
-  - Footer: Edit `partials/footer.html` only
+  - Footer: Edit `partials/footer.html` only (partner logos beside the tagline live in `assets/image/partners/`)
   - Changes automatically apply to ALL pages during build
 - **No need to update individual HTML files**: the `{{> header}}` and `{{> footer}}` placeholders pull in the latest content
 - **Keep desktop and mobile nav in sync**: when adding or moving a header link, update both the desktop nav row and the mobile menu in `partials/header.html`
@@ -397,7 +397,7 @@ Rules:
 
 ## Consent checkbox on forms
 
-Forms with `data-consent-form` (contact-us, request-demo) keep their submit button disabled until the `privacy_consent` checkbox is ticked. Logic lives in `assets/script/modules/consent-form.js`. To use it on another form, add the attribute, a `required` checkbox named `privacy_consent`, and a `disabled` submit button.
+Forms with `data-consent-form` (contact-us, request-demo) get their submit button disabled by JS until the `privacy_consent` checkbox is ticked. Logic lives in `assets/script/modules/consent-form.js`. To use it on another form, add the attribute, a `required` checkbox named `privacy_consent`. Do not put `disabled` on the button in HTML, so the form still submits if the script fails to load.
 
 ## Common UI Conventions
 

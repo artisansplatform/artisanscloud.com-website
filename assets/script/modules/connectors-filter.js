@@ -1,10 +1,23 @@
-// Text filter for the connectors grid. No-ops without #connectorsGrid.
+// Connectors grid behaviour. No-ops without #connectorsGrid.
+// - #connectorsMore (Vault): reveals the rows hidden by .connectors-collapsed.
+// - #connectorsSearch (/connectors): text filter with an empty state.
 export function initConnectorsFilter() {
   const grid = document.getElementById("connectorsGrid");
   if (!grid) return;
 
+  const more = document.getElementById("connectorsMore");
+  if (more) {
+    more.addEventListener("click", () => {
+      grid.classList.remove("connectors-collapsed");
+      more.setAttribute("aria-expanded", "true");
+      more.classList.add("hidden");
+    });
+  }
+
   const search = document.getElementById("connectorsSearch");
   const empty = document.getElementById("connectorsEmpty");
+  const form = document.getElementById("connectorsFilter");
+  if (!search || !empty || !form) return;
   const cards = [...grid.children];
 
   const apply = () => {
@@ -20,7 +33,5 @@ export function initConnectorsFilter() {
 
   search.addEventListener("input", apply);
   // Enter in the search box must not submit the form.
-  document
-    .getElementById("connectorsFilter")
-    .addEventListener("submit", (e) => e.preventDefault());
+  form.addEventListener("submit", (e) => e.preventDefault());
 }

@@ -210,15 +210,15 @@ describe("No em dashes in tracked files", () => {
     const offenders = [];
     for (const file of files) {
       const abs = path.join(rootDir, file);
-      let stat;
+      let lines;
       try {
-        stat = fs.statSync(abs);
+        if (!fs.statSync(abs).isFile()) continue;
+        lines = fs.readFileSync(abs, "utf-8").split("\n");
       } catch {
-        continue; // deleted between listing and read
+        // Deleted between listing and read: the stop-gate probe below
+        // creates and removes temp files while other suites scan.
+        continue;
       }
-      if (!stat.isFile()) continue;
-
-      const lines = fs.readFileSync(abs, "utf-8").split("\n");
       lines.forEach((line, i) => {
         for (const { label, re } of BANNED) {
           re.lastIndex = 0;
