@@ -453,12 +453,15 @@
   "request-demo": {
     "title": "Request a Demo | Artisans Cloud",
     "description": "Request a demo of Artisans Cloud to see how our unified commerce and AI solutions can transform your business.",
-    "robots": "noindex",
     "ogCard": {
       "title": "Request a Demo",
       "subtitle": "See Artisans Cloud in action"
     },
-    "sitemap": false
+    "sitemap": {
+      "priority": "0.8",
+      "changefreq": "monthly",
+      "order": 39
+    }
   },
   "role-play-agent/arena": {
     "breadcrumb": "Arena",
