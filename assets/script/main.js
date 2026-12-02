@@ -21,6 +21,7 @@ import { initTabs } from "./modules/tabs.js";
 import { initCardToggle } from "./modules/card-toggle.js";
 import { initConnectorsFilter } from "./modules/connectors-filter.js";
 import { initConsentForm } from "./modules/consent-form.js";
+import { initLeadForm } from "./modules/lead-form.js";
 import { initForgeLifecycle } from "./modules/forge-lifecycle.js";
 import { initForgeRoadmap } from "./modules/forge-roadmap.js";
 import { initNexusHero } from "./modules/nexus-hero.js";
@@ -57,6 +58,7 @@ document.addEventListener("DOMContentLoaded", () => {
   initCardToggle();
   initConnectorsFilter();
   initConsentForm();
+  initLeadForm();
   initVercelAnalytics();
   initLinkedInInsight();
   initUmami();

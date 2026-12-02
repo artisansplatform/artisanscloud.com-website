@@ -96,6 +96,7 @@ LinkedIn API  ──(daily cron)──>  Vercel Blob (articles.json)
 | `api/lib/linkedin.js`                    | LinkedIn API client (fetch articles, refresh tokens)                  |
 | `api/cron/fetch-articles.js`             | Cron function: fetch LinkedIn articles → store in Blob                |
 | `api/articles.js`                        | API route: serve cached articles JSON to frontend                     |
+| `api/lead.js`                            | API route: create a CRM Lead from the website inquiry forms           |
 
 ### Single Source of Truth
 
@@ -264,6 +265,12 @@ Every indexable page carries an explicit `sitemap: { priority, changefreq, order
 ### Build order
 
 `npm-run-all build:*` runs alphabetically: `build:css` → `build:html` → `build:sitemap` → `build:static`. The sitemap script always runs after Vite has created `dist/`. The `build:static` step copies `assets/og/` (OG images) into `dist/assets/og/`.
+
+## CRM Lead Integration
+
+The contact-us and request-demo forms (`data-crm-form`) post JSON to `api/lead.js` via `assets/script/modules/lead-form.js`. The function maps fields to a Frappe `CRM Lead` (see `FIELD_MAP`) and POSTs to the CRM Lead resource endpoint under `CRM_BASE_URL` with `Authorization: token KEY:SECRET`. If `/api/lead` fails, the browser falls back to the form's native Web3Forms action so the lead is not lost.
+
+Env vars (Vercel + local `.env`): `CRM_BASE_URL`, `CRM_API_KEY`, `CRM_API_SECRET`. The CRM needs custom fields `custom_timeline`, `custom_current_systems`, `custom_interest`, `custom_message`, and `no_of_employees` must accept `1-10, 11-50, 51-200, 201-500, 501-1000, 1000+`. Unit test: `tests/lead.test.js`.
 
 ## Security Headers
 
