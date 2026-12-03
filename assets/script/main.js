@@ -26,6 +26,7 @@ import { initForgeRoadmap } from "./modules/forge-roadmap.js";
 import { initNexusHero } from "./modules/nexus-hero.js";
 import { initNavActive } from "./modules/nav-active.js";
 import { initBlogArticles } from "./modules/blog-articles.js";
+import { initLatestInsights } from "./modules/latest-insights.js";
 import { initDigitalCard } from "./modules/digital-card.js";
 import { initVercelAnalytics } from "./modules/vercel-analytics.js";
 import { initLinkedInInsight } from "./modules/linkedin-insight.js";
@@ -37,6 +38,7 @@ document.addEventListener("DOMContentLoaded", () => {
   initForgeRoadmap();
   initNexusHero();
   initBlogArticles();
+  initLatestInsights();
   initDigitalCard();
   initSmoothScroll();
   initHeader();
