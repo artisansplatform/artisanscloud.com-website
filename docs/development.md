@@ -259,7 +259,7 @@ After first deploying the sitemap, submit `https://artisanscloud.com/sitemap.xml
 
 - `<html lang>` is present (document language).
 - Exactly one `<h1>` (redirect stubs that use `<meta http-equiv="refresh">` are skipped).
-- `og:url` and the canonical link resolve to the same host, and both use the non-www host, matching the Vercel 308 redirect from www.
+- `og:url` and the canonical link resolve to the same host, and that host is the apex `artisanscloud.com` (Vercel redirects `www` to it with a 308), so the www / non-www signal never conflicts.
 - Any page with Open Graph tags also has `<meta name="twitter:card" content="summary_large_image">` and a non-empty `<meta name="description">`.
 - Every `<img>` has an `alt` attribute, and each page emits valid JSON-LD with the expected type.
 - Breadcrumb names never carry the brand: `pageName()` in `scripts/lib/page-meta.js` strips "Artisans Cloud" (and anything after it) from the `<title>` wherever it sits, so a new title shape that leaks it fails here.
