@@ -59,7 +59,7 @@ npm run dev
   "title": "New Solution | Artisans Cloud",          // required, page <title> and og:title default
   "description": "One or two sentences.",            // required, meta + og:description default
   "keywords": "comma, separated",                    // optional
-  "robots": "noindex",                               // optional (request-demo uses this)
+  "robots": "noindex",                               // optional, only for pages that must stay out of search
   "og": false,                                       // optional: omit the whole OG/Twitter block
   "ogTitle": "...", "ogDescription": "...",          // optional overrides
   "breadcrumb": "...",                                 // optional breadcrumb name (when the title still contains the brand after pageName())
