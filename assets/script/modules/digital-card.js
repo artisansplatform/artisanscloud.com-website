@@ -88,9 +88,7 @@ async function generateVCardString(data) {
     } else {
       // Fallback to URI reference if fetch fails
       lines.push(
-        foldVCardLine(
-          `PHOTO;VALUE=URI:https://www.artisanscloud.com${data.photo}`,
-        ),
+        foldVCardLine(`PHOTO;VALUE=URI:https://artisanscloud.com${data.photo}`),
       );
     }
   }

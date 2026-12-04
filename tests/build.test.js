@@ -160,14 +160,14 @@ describe("Build Verification Tests", () => {
     it("sitemap.xml should contain the homepage URL", () => {
       const sitemapPath = path.join(distDir, "sitemap.xml");
       const content = fs.readFileSync(sitemapPath, "utf-8");
-      expect(content).toContain("<loc>https://www.artisanscloud.com/</loc>");
+      expect(content).toContain("<loc>https://artisanscloud.com/</loc>");
     });
 
     it("sitemap.xml should contain at least one non-homepage URL", () => {
       const sitemapPath = path.join(distDir, "sitemap.xml");
       const content = fs.readFileSync(sitemapPath, "utf-8");
       expect(content).toContain(
-        "<loc>https://www.artisanscloud.com/unified-commerce/nexus</loc>",
+        "<loc>https://artisanscloud.com/unified-commerce/nexus</loc>",
       );
     });
 
@@ -175,7 +175,7 @@ describe("Build Verification Tests", () => {
       const sitemapPath = path.join(distDir, "sitemap.xml");
       const content = fs.readFileSync(sitemapPath, "utf-8");
       expect(content).toContain(
-        "<loc>https://www.artisanscloud.com/fraud-detection</loc>",
+        "<loc>https://artisanscloud.com/fraud-detection</loc>",
       );
     });
 
@@ -209,7 +209,7 @@ describe("Build Verification Tests", () => {
       const robotsPath = path.join(distDir, "robots.txt");
       const content = fs.readFileSync(robotsPath, "utf-8");
       expect(content).toContain(
-        "Sitemap: https://www.artisanscloud.com/sitemap.xml",
+        "Sitemap: https://artisanscloud.com/sitemap.xml",
       );
     });
   });

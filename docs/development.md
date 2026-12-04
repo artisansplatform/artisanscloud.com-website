@@ -128,7 +128,7 @@ npm run generate:og
   "lastName": "Last",
   "title": "Job Title",
   "company": "Artisans Cloud",
-  "companyUrl": "https://www.artisanscloud.com",
+  "companyUrl": "https://artisanscloud.com",
   "location": "City, Country", // optional
   "bio": "Short bio text.",
   "email": "first@artisanscloud.com",
@@ -251,7 +251,7 @@ Set `"sitemap": false` on the page's entry in `assets/data/pages.json`.
 
 ### Submitting to Google
 
-After first deploying the sitemap, submit `https://www.artisanscloud.com/sitemap.xml` once in Google Search Console. Subsequent deploys are picked up automatically via recrawl.
+After first deploying the sitemap, submit `https://artisanscloud.com/sitemap.xml` once in Google Search Console. Subsequent deploys are picked up automatically via recrawl.
 
 ## On-page SEO checks
 
@@ -259,7 +259,7 @@ After first deploying the sitemap, submit `https://www.artisanscloud.com/sitemap
 
 - `<html lang>` is present (document language).
 - Exactly one `<h1>` (redirect stubs that use `<meta http-equiv="refresh">` are skipped).
-- `og:url` and the canonical link resolve to the same host, so the www / non-www signal never conflicts.
+- `og:url` and the canonical link resolve to the same host, and that host is the apex `artisanscloud.com` (Vercel redirects `www` to it with a 308), so the www / non-www signal never conflicts.
 - Any page with Open Graph tags also has `<meta name="twitter:card" content="summary_large_image">` and a non-empty `<meta name="description">`.
 - Every `<img>` has an `alt` attribute, and each page emits valid JSON-LD with the expected type.
 - Breadcrumb names never carry the brand: `pageName()` in `scripts/lib/page-meta.js` strips "Artisans Cloud" (and anything after it) from the `<title>` wherever it sits, so a new title shape that leaks it fails here.

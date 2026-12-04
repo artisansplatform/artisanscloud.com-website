@@ -73,6 +73,17 @@ describe("SEO invariants (per page)", () => {
       ).toBe(new URL(canonical).host);
     });
 
+    it("uses the apex host (no www) in canonical and og:url", () => {
+      const { doc } = loadPage(page);
+      const urls = [
+        doc.querySelector('link[rel="canonical"]')?.getAttribute("href"),
+        doc.querySelector('meta[property="og:url"]')?.getAttribute("content"),
+      ].filter(Boolean);
+      for (const u of urls) {
+        expect(new URL(u).host, `${page}: ${u}`).toBe("artisanscloud.com");
+      }
+    });
+
     it("provides Twitter card + meta description when it has Open Graph tags", () => {
       const { doc } = loadPage(page);
       const hasOg = doc.querySelector('meta[property="og:title"]');

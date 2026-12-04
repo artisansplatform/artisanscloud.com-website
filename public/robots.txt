@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://www.artisanscloud.com/sitemap.xml
+Sitemap: https://artisanscloud.com/sitemap.xml

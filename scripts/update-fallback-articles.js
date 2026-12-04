@@ -11,7 +11,7 @@
  *   node scripts/update-fallback-articles.js [--url https://your-domain.vercel.app]
  *
  * Options:
- *   --url    Base URL of the deployed site (default: https://www.artisanscloud.com)
+ *   --url    Base URL of the deployed site (default: https://artisanscloud.com)
  *   --dry    Preview changes without writing files
  */
 
@@ -28,7 +28,7 @@ const MAX_ARTICLES = 9;
 function parseArgs() {
   const args = process.argv.slice(2);
   const opts = {
-    url: "https://www.artisanscloud.com",
+    url: "https://artisanscloud.com",
     dry: false,
   };
   for (let i = 0; i < args.length; i++) {
