@@ -9,7 +9,7 @@ const FIELD_MAP = {
   company_name: "organization",
   role: "job_title",
   company_size: "no_of_employees",
-  phone_number: "phone",
+  phone_number: "mobile_no",
 };
 
 // Fields with no standard CRM Lead column go into a note on the lead instead,
