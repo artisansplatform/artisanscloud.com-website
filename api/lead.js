@@ -10,10 +10,16 @@ const FIELD_MAP = {
   role: "job_title",
   company_size: "no_of_employees",
   phone_number: "phone",
-  timeline: "custom_timeline",
-  current_systems: "custom_current_systems",
-  interest: "custom_interest",
-  message: "custom_message",
+};
+
+// Fields with no standard CRM Lead column go into a note on the lead instead,
+// so the CRM needs no custom fields.
+const NOTE_FIELDS = {
+  subject: "Form",
+  interest: "Interest",
+  timeline: "Timeline",
+  current_systems: "Current systems",
+  message: "Message",
 };
 
 const COMPANY_SIZES = [
@@ -41,21 +47,36 @@ export function buildLead(body) {
   return lead;
 }
 
+export function buildNote(body) {
+  const lines = Object.entries(NOTE_FIELDS)
+    .map(([k, label]) => [label, String(body[k] ?? "").trim()])
+    .filter(([, v]) => v)
+    .map(
+      ([label, v]) => `<p><b>${label}:</b> ${escapeHtml(v.slice(0, 2000))}</p>`,
+    );
+  if (body.privacy_consent) lines.push("<p><b>Privacy consent:</b> yes</p>");
+  return lines.join("");
+}
+
+const escapeHtml = (v) =>
+  v.replace(
+    /[&<>"]/g,
+    (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c],
+  );
+
 export default async function handler(req, res) {
   if (req.method !== "POST") {
     res.setHeader("Allow", "POST");
     return res.status(405).json({ error: "Method not allowed" });
   }
-  const body =
-    typeof req.body === "string"
-      ? JSON.parse(req.body || "{}")
-      : req.body || {};
-
-  // Honeypot: pretend success so bots learn nothing.
-  if (body.botcheck) return res.status(200).json({ ok: true });
-
-  let lead;
+  let body, lead;
   try {
+    body =
+      typeof req.body === "string"
+        ? JSON.parse(req.body || "{}")
+        : req.body || {};
+    // Honeypot: pretend success so bots learn nothing.
+    if (body.botcheck) return res.status(200).json({ ok: true });
     lead = buildLead(body);
   } catch (err) {
     return res.status(400).json({ error: err.message });
@@ -67,9 +88,10 @@ export default async function handler(req, res) {
     return res.status(500).json({ error: "CRM not configured" });
   }
 
-  try {
-    const crmRes = await fetch(
-      `${CRM_BASE_URL.replace(/\/+$/, "")}/api/resource/CRM%20Lead`,
+  const base = CRM_BASE_URL.replace(/\/+$/, "");
+  const post = async (doctype, data) => {
+    const r = await fetch(
+      `${base}/api/resource/${encodeURIComponent(doctype)}`,
       {
         method: "POST",
         headers: {
@@ -77,20 +99,31 @@ export default async function handler(req, res) {
           "Content-Type": "application/json",
           Accept: "application/json",
         },
-        body: JSON.stringify(lead),
+        body: JSON.stringify(data),
+        // Fail fast so the browser can fall back to Web3Forms.
+        signal: AbortSignal.timeout(8000),
       },
     );
-    if (!crmRes.ok) {
-      console.error(
-        "CRM rejected lead",
-        crmRes.status,
-        (await crmRes.text()).slice(0, 500),
-      );
-      return res.status(502).json({ error: "CRM error" });
+    // Status only: Frappe error bodies can echo submitted emails/phones.
+    if (!r.ok) throw new Error(`${doctype} rejected: ${r.status}`);
+    return (await r.json()).data;
+  };
+
+  try {
+    const created = await post("CRM Lead", lead);
+    const content = buildNote(body);
+    if (content) {
+      await post("FCRM Note", {
+        title: body.subject || "Website inquiry",
+        content,
+        reference_doctype: "CRM Lead",
+        reference_docname: created.name,
+      });
     }
     return res.status(200).json({ ok: true });
   } catch (err) {
+    // Note failure also lands here: browser falls back so no detail is lost.
     console.error("CRM request failed", err.message);
-    return res.status(502).json({ error: "CRM unreachable" });
+    return res.status(502).json({ error: "CRM error" });
   }
 }

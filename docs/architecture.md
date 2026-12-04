@@ -270,7 +270,13 @@ Every indexable page carries an explicit `sitemap: { priority, changefreq, order
 
 The contact-us and request-demo forms (`data-crm-form`) post JSON to `api/lead.js` via `assets/script/modules/lead-form.js`. The function maps fields to a Frappe `CRM Lead` (see `FIELD_MAP`) and POSTs to the CRM Lead resource endpoint under `CRM_BASE_URL` with `Authorization: token KEY:SECRET`. If `/api/lead` fails, the browser falls back to the form's native Web3Forms action so the lead is not lost.
 
-Env vars (Vercel + local `.env`): `CRM_BASE_URL`, `CRM_API_KEY`, `CRM_API_SECRET`. The CRM needs custom fields `custom_timeline`, `custom_current_systems`, `custom_interest`, `custom_message`, and `no_of_employees` must accept `1-10, 11-50, 51-200, 201-500, 501-1000, 1000+`. Unit test: `tests/lead.test.js`.
+Env vars (Vercel; for local testing use `vercel dev`, since `npm run dev` (Vite) does not serve `/api` and every local submission would fall back to a real Web3Forms email): `CRM_BASE_URL`, `CRM_API_KEY`, `CRM_API_SECRET`. The CRM call times out after 8s so a slow CRM gives a 502 and the browser falls back.
+
+**No custom CRM fields are needed.** Only standard Lead fields are sent (name, email, organization, job title, company size, phone). Form, interest, timeline, current systems, message and privacy consent go into an `FCRM Note` attached to the lead (`buildNote`). If the note POST fails, the function returns 502 and the browser falls back to Web3Forms, so no detail is lost (the lead may be duplicated). `no_of_employees` must accept `1-10, 11-50, 51-200, 201-500, 501-1000, 1000+`.
+
+**Before merging:** set the env vars in Vercel and submit each form once on a preview, then check the lead and its Notes tab in the CRM. A successful CRM call skips the Web3Forms email by design: the CRM is the inbox, and the team checks it daily. Add a Vercel Firewall rate-limit rule on `/api/lead` (dashboard setting, not code).
+
+Unit tests: `tests/lead.test.js`; E2E: `tests/e2e/lead-form.spec.js`.
 
 ## Security Headers
 
