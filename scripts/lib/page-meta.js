@@ -27,7 +27,7 @@ import { fileURLToPath } from "url";
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const ROOT = join(__dirname, "..", "..");
 
-export const BASE_URL = "https://www.artisanscloud.com";
+export const BASE_URL = "https://artisanscloud.com";
 
 // Stable site-wide identity used in JSON-LD structured data.
 const ORGANIZATION = {
