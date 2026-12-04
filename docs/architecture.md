@@ -147,7 +147,7 @@ Two tracking scripts load on every page via `assets/script/main.js`.
 - Set the `LINKEDIN_PARTNER_ID` constant at the top of `assets/script/modules/linkedin-insight.js`. Find the ID in LinkedIn Campaign Manager under Account Assets, Insight Tag.
 - The module is a no-op when the constant is empty, so it is safe to commit unconfigured.
 - After setting the ID, define conversions in Campaign Manager (page-URL match for `/lumen`, `/thank-you`, etc.) to track ad outcomes.
-- For ad URLs, tag the destination with UTM params (e.g., `https://www.artisanscloud.com/lumen?utm_source=linkedin&utm_medium=paid_social&utm_campaign=lumen_launch`) so the same traffic shows up in Umami.
+- For ad URLs, tag the destination with UTM params (e.g., `https://artisanscloud.com/lumen?utm_source=linkedin&utm_medium=paid_social&utm_campaign=lumen_launch`) so the same traffic shows up in Umami.
 
 ### Umami
 
@@ -172,7 +172,7 @@ Per-page head metadata is data-driven. Every root page's `<head>` is rendered fr
 
 - Each page's `<head>` contains only `{{> head-meta}}` (plus optional page-specific extras such as JSON-LD scripts or inline styles)
 - `vite.config.js` passes a `context` function to `vite-plugin-handlebars` that looks up the page slug in `pages.json` and supplies the template variables
-- Canonical and `og:url` are derived from the slug (`https://www.artisanscloud.com/{slug}`), so they can never disagree
+- Canonical and `og:url` are derived from the slug (`https://artisanscloud.com/{slug}`), so they can never disagree
 - `og:title` / `og:description` default to `title` / `description`; `og: false` omits the whole OG block (404, blog-detail, thank-you)
 - `tests/pages-meta.test.js` enforces the contract: every page uses the partial, has a `pages.json` entry with title + description, OG images exist on disk, and there are no orphan entries or orphan OG images (catches renames)
 - The exception: `retail-platform.html` is a meta-refresh redirect stub with a hand-written head
@@ -215,7 +215,7 @@ Each static page has an auto-generated OG image (1200x630 PNG) for social media 
 - `scripts/generate-og-images.js` uses [Satori](https://github.com/vercel/satori) to render HTML/CSS to SVG, then [Sharp](https://sharp.pixelplumbing.com/) to convert to PNG
 - Each image has the Artisans Cloud logo, page title, subtitle, and brand gradient background
 - Images are committed to `assets/og/` and copied to `dist/assets/og/` during build (`build:static`)
-- Pages reference images via absolute URLs: `https://www.artisanscloud.com/assets/og/{page}.png`
+- Pages reference images via absolute URLs: `https://artisanscloud.com/assets/og/{page}.png`
 
 ### Regenerating images
 

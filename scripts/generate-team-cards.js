@@ -143,8 +143,8 @@ function buildCardHtml(member) {
   const handle = twitterHandle(member.social?.twitter);
   const description = `Connect with ${member.name}, ${member.title} at ${member.company}. Save contact, scan QR code, or share digitally.`;
   const shortDescription = `Connect with ${member.name}, ${member.title} at ${member.company}.`;
-  const canonicalUrl = `https://www.artisanscloud.com/team/${member.slug}`;
-  const ogImage = `https://www.artisanscloud.com/assets/og/team/${member.slug}.png`;
+  const canonicalUrl = `https://artisanscloud.com/team/${member.slug}`;
+  const ogImage = `https://artisanscloud.com/assets/og/team/${member.slug}.png`;
 
   // Person structured data (JSON-LD) for the digital business card.
   const personJsonLd = JSON.stringify(
@@ -308,7 +308,7 @@ ${buildSocialIcons(member.social)}
 
             <!-- Branding -->
             <div class="mt-5 text-center">
-                <a href="https://www.artisanscloud.com" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-xs text-description font-primary hover:text-primary transition-colors underline underline-offset-2">
+                <a href="https://artisanscloud.com" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-xs text-description font-primary hover:text-primary transition-colors underline underline-offset-2">
                     Artisans Cloud
                     ${ICONS.externalLink}
                 </a>
