@@ -1,16 +1,20 @@
 // Flip toggle for the roadmap cards (.rd .fc) on quality-management-system.
 // Each card holds a real <button class="fc-toggle">, so keyboard and screen
 // reader support come from the browser. Cards also flip on their own every
-// AUTO_MS, staggered left to right. Auto flip pauses while the grid is hovered
-// or focused, offscreen, or the tab is hidden, and is off for reduced motion.
+// AUTO_MS, staggered left to right. Each grid pauses while it is hovered
+// or focused, offscreen, or the tab is hidden. Auto flip is off for reduced
+// motion.
 // No-ops on pages without them.
 const AUTO_MS = 4000;
 const STAGGER_MS = 150;
 
 export function initForgeRoadmap() {
-  const grid = document.querySelector(".rd .grid");
-  const cards = [...document.querySelectorAll(".rd .fc")];
-  if (!grid) return;
+  document.querySelectorAll(".rd .grid").forEach(initGrid);
+}
+
+function initGrid(grid) {
+  const cards = [...grid.querySelectorAll(".fc")];
+  if (!cards.length) return;
 
   const flip = (card, on) => {
     card.classList.toggle("flip", on);

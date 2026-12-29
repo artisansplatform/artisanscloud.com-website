@@ -6,9 +6,18 @@ test.describe("QMS roadmap cards", () => {
     // Reduced motion turns the auto flip off, so only the click flips it.
     await page.emulateMedia({ reducedMotion: "reduce" });
     await page.goto("/quality-management-system");
-    await expect(page.locator(".rd article.fc")).toHaveCount(13);
+    await expect(page.locator(".rd .grp")).toHaveText([
+      "Available now",
+      "Coming next",
+    ]);
+    await expect(page.locator(".rd .grid").nth(0).locator(".fc")).toHaveCount(
+      4,
+    );
+    await expect(page.locator(".rd .grid").nth(1).locator(".fc")).toHaveCount(
+      7,
+    );
     const card = page.locator(".rd article.fc", {
-      has: page.locator("h3", { hasText: "Internal audit" }),
+      has: page.locator("h4", { hasText: "Internal audit" }),
     });
     await expect(card.locator("#c13")).toBeVisible();
     const toggle = card.locator(".fc-toggle");
